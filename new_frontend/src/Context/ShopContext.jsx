@@ -1,6 +1,7 @@
-import React, { createContext, useEffect, useState } from 'react';
-// import { data } from 'react-router-dom';
+import React, { createContext, useEffect, useRef, useState } from 'react';
 import { useNavigate } from "react-router-dom";
+import axios from 'axios';
+import { toast } from 'react-toastify';
 
 export const ShopContext = createContext(null);
 
@@ -23,6 +24,51 @@ const ShopContextProvider = (props) => {
     const navigate = useNavigate();
     const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
+    // ---------- Session expiry handling ----------
+    const sessionHandled = useRef(false);
+
+    const handleSessionExpired = () => {
+        // Several requests can fail at once; only react to the first one
+        if (sessionHandled.current) return;
+        sessionHandled.current = true;
+
+        localStorage.removeItem('auth-token');
+        setToken('');
+        setCartItems(getDefaultCart());
+        toast.error('Session expired, please log in again');
+        navigate('/login');
+    };
+
+    // Helper for fetch calls: handles 401 and returns parsed JSON otherwise
+    const parseResponse = (response) => {
+        if (response.status === 401) {
+            handleSessionExpired();
+            return null;
+        }
+        return response.json();
+    };
+
+    // Global axios interceptor: covers every axios call in the app
+    // (PlaceOrder, Verify, etc.)
+    useEffect(() => {
+        const interceptor = axios.interceptors.response.use(
+            (response) => response,
+            (error) => {
+                if (error.response?.status === 401) {
+                    handleSessionExpired();
+                }
+                return Promise.reject(error);
+            }
+        );
+        return () => axios.interceptors.response.eject(interceptor);
+    }, []);
+
+    // Allow the guard to fire again after a new login
+    useEffect(() => {
+        if (token) sessionHandled.current = false;
+    }, [token]);
+    // ---------------------------------------------
+
     useEffect(()=>{
         fetch('http://localhost:4000/allproducts')
         .then((response)=>response.json())
@@ -37,8 +83,13 @@ const ShopContextProvider = (props) => {
                     'Content-Type':'application/json',
                 },
                 body:"",
-            }).then((response)=>response.json())
-            .then((data)=>setCartItems(data));
+            }).then(parseResponse)
+            .then((data)=>{
+                // data is null on 401, and has `errors` if the server rejected the request
+                if (data && !data.errors) {
+                    setCartItems(data);
+                }
+            });
         }
     },[])
 
@@ -54,7 +105,7 @@ const ShopContextProvider = (props) => {
                 },
                 body:JSON.stringify({"itemId":itemId})
             })
-            .then((response)=>response.json())
+            .then(parseResponse)
             .then((data)=>console.log(data));
         }
     }
@@ -73,7 +124,7 @@ const ShopContextProvider = (props) => {
                 },
                 body:JSON.stringify({"itemId":itemId})
             })
-            .then((response)=>response.json())
+            .then(parseResponse)
             .then((data)=>console.log(data));
         }
         // console.log(cartItems);

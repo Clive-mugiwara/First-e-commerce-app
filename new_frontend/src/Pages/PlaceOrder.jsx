@@ -38,6 +38,14 @@ const PlaceOrder = () => {
 
   const onSubmitHandler = async (e) => {
     e.preventDefault()
+
+    // Must be logged in to place an order
+    if (!token) {
+      toast.info('Please log in to place an order')
+      navigate('/login')
+      return
+    }
+
     try {
 
       let orderItems = []
@@ -71,8 +79,17 @@ const PlaceOrder = () => {
           } else {
             toast.error(response.data.message)
           }
+          break;
 
-        break;
+        case 'paystack':
+          const responsePaystack = await axios.post(backendUrl + '/api/order/paystack',orderData,{headers:{'auth-token': token}})
+          if (responsePaystack.data.success) {
+            window.location.replace(responsePaystack.data.authorization_url)
+          } else {
+            toast.error(responsePaystack.data.message)
+          }
+
+          break;
 
         default:
           break;

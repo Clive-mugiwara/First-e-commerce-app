@@ -23,7 +23,7 @@ const App = () => {
       ) : (
         <>
           <Navbar setToken={setToken} />
-          <Admin setToken={setToken}/>
+          <Admin token={token} setToken={setToken}/>
         </>
       )}
     </div>

@@ -9,10 +9,13 @@ import { LoginSignup } from './Pages/LoginSignup';
 import { Footer } from './Components/Footer/Footer';
 import PlaceOrder from './Pages/PlaceOrder';
 import Orders from './Pages/Orders';
+import Verify from './Pages/Verify';
+import { ToastContainer } from 'react-toastify';
 
 function App() {
   return (
     <div>
+      <ToastContainer />
       <Navbar/>
       <Routes>
         <Route path='/' element={<Shop/>}/>
@@ -26,6 +29,7 @@ function App() {
         <Route path='/login' element={<LoginSignup/>}/>
         <Route path='/placeOrder' element={<PlaceOrder/>}/>
         <Route path='/orders' element={<Orders/>}/>
+        <Route path='/verify' element={<Verify/>}/>
         </Routes>
        <Footer/>
       

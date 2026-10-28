@@ -1,9 +1,9 @@
 .offers{
-    width: 65%;
+    width: 85%;
     height: 80vh;
     display: flex;
     margin: auto;
-    padding: 0px 140px;
+    padding: 0px 130px;
     margin-bottom: 150px;
     background: linear-gradient(180deg, #e0c6b8ce 0%, #823c16c4 60%);
 }
@@ -50,5 +50,6 @@
 
 .offers-right img {
     height: 90%;
+    width: 70%;
     margin-bottom: 50px;
 }

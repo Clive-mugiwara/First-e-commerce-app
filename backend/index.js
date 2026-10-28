@@ -188,7 +188,7 @@ app.post('/login',async (req,res)=>{
                     id:user.id
                 }
             }
-            const token = jwt.sign(data,'secret_ecom');
+            const token = jwt.sign(data,'secret_ecom', { expiresIn: '1h' });
             res.json({success:true,token});
         }
         else{
@@ -218,6 +218,23 @@ app.get('/popularstock',async (req,res)=>{
     let popularstock = products.slice(0,4);
     console.log("Popular Stock Fetched");
     res.send(popularstock);
+})
+
+// creating endpoint for offers
+app.get('/offers', async (req, res) => {
+    try {
+        const [offer] = await Product.aggregate([{ $sample: { size: 1 } }]);
+
+        if (!offer) {
+            return res.status(404).json({ success: false, errors: "No products found" });
+        }
+
+        console.log("Offer Fetched");
+        res.send(offer);
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ success: false, errors: error.message });
+    }
 })
 
 //creating endpoint for adding cart data

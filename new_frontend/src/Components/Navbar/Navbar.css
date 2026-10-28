@@ -29,6 +29,11 @@ img {
     height: 70px;
 }
 
+.nav-orders {
+    width: 40px;
+    height: 40px;
+}
+
 .nav-logo p {
     color: #171717;
     font-size: 20px;
@@ -65,7 +70,7 @@ img {
 .nav-login-cart {
     display: flex;
     align-items: center;
-    gap: 45px;
+    gap: 40px;
 }
 
 .nav-login-cart button {

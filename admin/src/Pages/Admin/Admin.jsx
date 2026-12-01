@@ -12,8 +12,8 @@ const Admin = ({token}) => {
     <div className='admin'>
         <Sidebar/>
         <Routes>
-            <Route path='/addproduct' element={<AddProduct />}/>
-            <Route path='/listproduct' element={<ListProduct />}/>
+            <Route path='/addproduct' element={<AddProduct token={token} />}/>
+            <Route path='/listproduct'  element={<ListProduct token={token} />}/>
             <Route path='/orders' element={<Orders token={token} />}/>
         </Routes>
     </div>

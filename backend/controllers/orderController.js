@@ -1,6 +1,7 @@
 import orderModel from "../models/orderModel.js";
 import userModel from '../models/userModel.js';
 import axios from "axios";
+import sendOrderEmail from "../utils/sendOrderEmail.js";
 
 const PAYSTACK_BASE_URL = "https://api.paystack.co";
 
@@ -43,13 +44,22 @@ const placeOrder = async (req,res) => {
         await userModel.findByIdAndUpdate(
           userId,
           { cartData: emptyCart },
-          { new: true },
+          { returnDocument: 'after' },
         );
         
 
         // await userModel.findByIdAndUpdate(userId,{cardData:{}});
 
-        res.json({success:true,message:"Order Placed"})
+        // res.json({success:true,message:"Order Placed"})
+        sendOrderEmail(newOrder).catch((err) =>
+          console.log("Email error:", err.message),
+        );
+
+        res.json({
+          success: true,
+          message: "Order Placed",
+          orderId: newOrder._id,
+        });
 
 
     } catch (error) {
@@ -162,12 +172,27 @@ const verifyPaystack = async (req, res) => {
       trx.amount === toSubunit(order.amount);
 
     if (isValid) {
-      await orderModel.findByIdAndUpdate(orderId, { payment: true });
-      const emptyCart = {};
-      for (let i = 0; i < 300; i++) emptyCart[i] = 0;
-      await userModel.findByIdAndUpdate(userId, { cartData: emptyCart });
-        //await userModel.findByIdAndUpdate(userId, { cartData: {} });
-      return res.json({ success: true, message: "Payment successful" });
+      const paidOrder = await orderModel.findOneAndUpdate(
+        { _id: orderId, payment: false },
+        { payment: true },
+        { returnDocument: 'after' },
+      );
+
+      if (paidOrder) {
+        const emptyCart = {};
+        for (let i = 0; i < 300; i++) emptyCart[i] = 0;
+        await userModel.findByIdAndUpdate(userId, { cartData: emptyCart });
+
+        sendOrderEmail(paidOrder).catch((err) =>
+          console.log("Email error:", err.message),
+        );
+      }
+
+      return res.json({
+        success: true,
+        message: "Payment successful",
+        orderId,
+      });
     }
 
     // Payment definitively failed or was abandoned: remove the unpaid order

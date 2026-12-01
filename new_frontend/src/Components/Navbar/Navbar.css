@@ -200,6 +200,20 @@ img {
     .nav-dropdown.open {
         transform: rotate(90deg);
     }
+
+    .nav-logo {
+        padding-left: 20px;
+    }
+
+    .nav-login-cart {
+        padding-right: 20px;        
+    }
+
+    img.nav-orders {
+        width: 30px;
+        height: 35px;
+        gap: 2px;
+    }
 }
 
 @media(max-width: 500px) {
@@ -217,14 +231,94 @@ img {
         top: 50px;
     }
 
-    
     .nav-login-cart {
         transform: scale(0.8);
+    }
+
+    .nav-cart-count {
+        margin-left: -50px;
+        margin-top: -20px ;
     }
 }
 
 
+/* ---------- 390px and below ---------- */
+@media (max-width: 390px) {
+    .navbar {
+        padding: 0px 10px;
+        gap: 6px;
+    }
 
+    /* Logo + brand name */
+    .nav-logo {
+        gap: 4px;
+    }
+
+    .navlogo-img {
+        width: 28px;
+        height: auto;
+        margin-left: -20px;
+    }
+
+    .nav-logo p {
+        font-size: 14px;
+        white-space: nowrap;     /* keeps "Zuri by Lindsay" on one line */
+        padding-right: 45px;
+    }
+
+    /*  dropdown icon */
+    .nav-dropdown {
+        display: block;
+        width: 22px;
+        height: auto;
+    }
+
+    /* Dropdown menu (opened by the nav-menu-visible class) */
+    .nav-menu {
+        gap: 14px;
+        font-size: 14px;
+    }
+
+    .nav-menu li {
+        gap: 2px;
+    }
+
+    .nav-menu hr {
+        width: 60%;
+        height: 2px;
+    }
+
+    /* Login button + icons */
+    .nav-login-cart {
+        gap: 8px;
+    }
+
+    .nav-login-cart button {
+        width: 60px;
+        height: 28px;
+        font-size: 12px;
+        padding: 0;
+    }
+
+    .nav-login-cart img {
+        width:80px;
+        /* height: 60px; */
+        margin-left: 25px;
+    }
+
+    .nav-orders {
+        width: 22px;
+    }
+
+    /* Cart count badge */
+    .nav-cart-count {
+        width: 20px;
+        height: 16px;
+        font-size: 10px;
+        margin-left: 5px;
+        margin-top: -20px;
+    }
+}
 
 
 

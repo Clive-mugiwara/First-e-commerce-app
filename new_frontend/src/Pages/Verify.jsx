@@ -23,12 +23,17 @@ const Verify = () => {
       );
       if (response.data.success) {
         setCartItems({});
-        navigate("/orders");
+        navigate(
+          `/order-status?status=success&orderId=${response.data.orderId}`,
+        );
       } else {
-        navigate("/cart");
+        navigate(
+          `/order-status?status=failed&message=${encodeURIComponent(response.data.message)}`,
+        );
       }
     } catch (error) {
       toast.error(error.message);
+      navigate('/order-status?status=failed')
     }
   };
 

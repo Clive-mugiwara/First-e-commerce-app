@@ -155,13 +155,12 @@ app.post('/signup',async(req,res)=>{
         emptyCart[i] = 0;
     }
 
-    await userModel.findByIdAndUpdate(userId, { cartData: emptyCart });
 
     const user = new Users({
         name:req.body.username,
         email:req.body.email,
         password:req.body.password,
-        cartData:cart,
+        cartData:emptyCart,
     })
 
     await user.save();
@@ -172,8 +171,8 @@ app.post('/signup',async(req,res)=>{
         }
     }
 
-    const token = jwt.sign(data,'secret_ecom');
-    res.json({success:true,token})
+    const token = jwt.sign(data,'secret_ecom', { expiresIn: '1h' });
+    res.json({success:true, token})
 
 })
 
@@ -214,7 +213,7 @@ app.get('/newcollections',async (req,res)=>{
 
 // creating endpoint for popular stock section
 app.get('/popularstock',async (req,res)=>{
-    let products = await Product.find({category:'Bracelets'});
+    let products = await Product.find({category:'Rings'});
     let popularstock = products.slice(0,4);
     console.log("Popular Stock Fetched");
     res.send(popularstock);
@@ -350,15 +349,16 @@ app.post('/addproduct',adminAuth,async (req,res) =>{
 })
 
 
-// api for removing products
+// api for removing products from admin
 
 app.post('/removeproduct',adminAuth,async(req,res)=>{
-    await Product.findOneAndDelete({id:req.body.id});
-    console.log("Removed");
-    res.json({
-        success:true,
-        name:req.body.name
-    })
+    const deleted = await Product.findOneAndDelete({ id: req.body.id });
+    if (!deleted) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Product not found" });
+    }
+    res.json({ success: true, name: deleted.name });
 })
 
 import orderRouter from "./routes/orderRoutes.js";

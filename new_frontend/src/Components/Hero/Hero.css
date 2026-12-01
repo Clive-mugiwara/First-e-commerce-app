@@ -111,7 +111,7 @@
 @media(max-width:500px) {
     .hero {
         flex-direction: column;
-        /* align-items: center; */
+        align-items: center;
     }
 
     .hero-right img {
@@ -119,8 +119,8 @@
     }
 
     .hero-left h2 {
-        font-size: 18px;
-        margin-top: 210px;
+        font-size: 25px;
+        /* margin-top: 0px; */
     }
 
     .hero-left p {

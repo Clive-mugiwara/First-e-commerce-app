@@ -10,6 +10,7 @@ import { Footer } from './Components/Footer/Footer';
 import PlaceOrder from './Pages/PlaceOrder';
 import Orders from './Pages/Orders';
 import Verify from './Pages/Verify';
+import OrderStatus from './Pages/OrderStatus';
 import { ToastContainer } from 'react-toastify';
 
 function App() {
@@ -19,9 +20,10 @@ function App() {
       <Navbar/>
       <Routes>
         <Route path='/' element={<Shop/>}/>
-        <Route path='/bracelets' element={<ShopCategory category="Bracelets"/>}/>
         <Route path='/rings' element={<ShopCategory category="Rings"/>}/>
-        <Route path='/watches' element={<ShopCategory category="Watches"/>}/>
+        <Route path='/anklets' element={<ShopCategory category="Anklets"/>}/>
+        <Route path='/wristwatch' element={<ShopCategory category="Wristwatch"/>}/>
+        <Route path='/others' element={<ShopCategory category="Others"/>}/>
         <Route path = "product" element={<Product/>}>
           <Route path=':productId' element={<Product/>}/>
         </Route>
@@ -30,6 +32,7 @@ function App() {
         <Route path='/placeOrder' element={<PlaceOrder/>}/>
         <Route path='/orders' element={<Orders/>}/>
         <Route path='/verify' element={<Verify/>}/>
+        <Route path='/order-status' element={<OrderStatus/>}/>
         </Routes>
        <Footer/>
       

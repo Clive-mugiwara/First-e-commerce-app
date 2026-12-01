@@ -74,10 +74,14 @@ const PlaceOrder = () => {
           const response = await axios.post(backendUrl + '/api/order/place',orderData,{headers:{'auth-token': token}})
           console.log(response.data);
           if (response.data.success) {
-            setCartItems({})
-            navigate('/orders')
+            setCartItems({});
+            navigate(
+              `/order-status?status=success&orderId=${response.data.orderId}`,
+            );
           } else {
-            toast.error(response.data.message)
+            navigate(
+              `/order-status?status=failed&message=${encodeURIComponent(response.data.message)}`,
+            );
           }
           break;
 

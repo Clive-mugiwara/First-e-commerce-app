@@ -70,3 +70,160 @@
     background: #c7c7c7;
 }
 
+
+/* ---------- 1280px and below ---------- */
+@media (max-width: 1280px) {
+    .footer {
+        gap: 30px;
+    }
+
+    .footer-logo img {
+        width: 80px;
+    }
+
+    .footer-logo p {
+        font-size: 36px;
+    }
+
+    .footer-links {
+        gap: 40px;
+        font-size: 18px;
+    }
+
+    .footer-icons-container {
+        padding: 8px;
+    }
+
+    .footer-copyright p {
+        font-size: 15px;
+    }
+}
+
+/* ---------- 1024px and below ---------- */
+@media (max-width: 1024px) {
+    .footer {
+        gap: 24px;
+    }
+
+    .footer-logo img {
+        width: 70px;
+    }
+
+    .footer-logo p {
+        font-size: 30px;
+    }
+
+    .footer-links {
+        gap: 28px;
+        font-size: 16px;
+        padding: 0;
+    }
+
+    .footer-social-icon {
+        gap: 14px;
+    }
+
+    .footer-icons-container img {
+        width: 28px;
+    }
+
+    .footer-copyright {
+        width: 90%;
+    }
+
+    .footer-copyright p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 800px) {
+    .footer {
+        gap: 20px;
+        padding: 0 20px;
+    }
+
+    .footer-logo img {
+        width: 60px;
+    }
+
+    .footer-logo p {
+        font-size: 24px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;           /* links wrap onto a second line if needed */
+        justify-content: center;
+        gap: 16px 24px;            /* row gap, column gap */
+        font-size: 15px;
+    }
+
+    .footer-social-icon {
+        gap: 12px;
+    }
+
+    .footer-icons-container img {
+        width: 24px;
+    }
+
+    .footer-copyright {
+        width: 100%;
+    }
+
+    .footer-copyright p {
+        font-size: 13px;
+    }
+}
+
+
+@media (max-width: 500px) {
+    .footer {
+        gap: 16px;
+        padding: 0 15px 15px;
+    }
+
+    .footer-logo {
+        flex-direction: column;    /* logo stacked above the text */
+        gap: 6px;
+    }
+
+    .footer-logo img {
+        width: 45px;
+    }
+
+    .footer-logo p {
+        font-size: 20px;
+    }
+
+    .footer-links {
+        flex-direction: column;    /* stack links vertically */
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    .footer-social-icon {
+        gap: 10px;
+    }
+
+    .footer-icons-container {
+        padding: 6px;
+    }
+
+    .footer-icons-container img {
+        width: 20px;
+    }
+
+    .footer-copyright hr {
+        width: 100%;
+    }
+
+    .footer-copyright p {
+        font-size: 11px;
+        text-align: center;
+    }
+}
+
+
+
+
+

@@ -35,8 +35,8 @@ export const ProductDisplay = (props) => {
                 <div className="productdisplay-right-price-new">${product.new_price}</div>
             </div>
             <div className="productdisplay-right-description">
-                A lovely adornment which complements your skin and is very very
-                pleasing to your fuckin eyes.
+                Designed to catch the light from every angle, this timeless piece adds effortless polish to any outfit—whether you are dressing up for an evening out or keeping it casual. 
+                Lightweight and comfortable enough for all-day wear, it makes a meaningful gift for someone special or a versatile staple for your own collection.
             </div>
             <button onClick={()=>{addToCart(product.id)}}>ADD TO CART</button>
         </div>

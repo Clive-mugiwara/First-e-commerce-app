@@ -67,7 +67,7 @@ const ShopContextProvider = (props) => {
     useEffect(() => {
         if (token) sessionHandled.current = false;
     }, [token]);
-    // ---------------------------------------------
+    
 
     useEffect(()=>{
         fetch('http://localhost:4000/allproducts')

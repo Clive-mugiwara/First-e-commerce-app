@@ -65,7 +65,7 @@ export const LoginSignup = () => {
 
 
   const signup = async () => {
-  console.log("Sign up executed", formData);
+  // console.log("Sign up executed", formData);
   try {
     const response = await fetch('http://localhost:4000/signup',{
       method: 'POST',

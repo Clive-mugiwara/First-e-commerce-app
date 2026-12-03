@@ -2,7 +2,7 @@ import React from 'react'
 import './Footer.css'
 import footer_logo from '../Assets/logo.png'
 import instagram_icon from '../Assets/instagram_icon.png'
-import pinterest_icon from '../Assets/pintester_icon.png'
+import facebook_icon from '../Assets/facebook1.png'
 import whatsapp_icon from '../Assets/whatsapp_icon.png'
 
 export const Footer = () => {
@@ -20,15 +20,17 @@ export const Footer = () => {
       </ul>
       <div className="footer-social-icon">
         <div className="footer-icons-container">
-          <a href="https://www.instagram.com/zuribylindsay?dlrf=MTIwb3k3bWMzaDN4aw%3D%3D">
+          <a href="https://www.instagram.com/zuribylindsay?dlrf=MTIwb3k3bWMzaDN4aw%3D%3D" target="_blank" rel="noopener noreferrer">
             <img src={instagram_icon} alt="" />
           </a>
         </div>
         <div className="footer-icons-container">
-          <img src={pinterest_icon} alt="" />
+          <a href="https://www.facebook.com/1148507291685133/" target="_blank" rel="noopener noreferrer">
+          <img className="facebook" src={facebook_icon} alt="" />
+          </a>
         </div>
         <div className="footer-icons-container">
-          <a href="https://chat.whatsapp.com/J62yaLCKPnN6IUFTLuFxwN?s=cl&p=i&mlu=4&ilr=4&iam=2">
+          <a href="https://wa.me/233556340650" target="_blank" rel="noopener noreferrer">
             <img src={whatsapp_icon} alt="" />
           </a>
         </div>

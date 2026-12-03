@@ -15,7 +15,7 @@ const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
 const PlaceOrder = () => {
 
-  const [method,setMethod] = useState('cod');
+  const [method,setMethod] = useState('paystack');
   const {token,cartItems,setCartItems,navigate,getTotalCartAmount,all_product} = useContext(ShopContext);
   const [formData,setFormData] = useState({
     firstName:'',
@@ -107,59 +107,161 @@ const PlaceOrder = () => {
   }
 
   return (
-    <form onSubmit={onSubmitHandler} className='flex flex-col sm:flex-row justify-between gap-4 pt-5 sm:pt-14 min-h-[80vh] border-top'>
-        {/* -----------left side---------- */}
-        <div className='flex flex-col gap-4 w-full sm:max-w-[480px] pl-10'>
-
-            <div className='text-xl sm:text-2xl my-3'>
-                <Title text1 ={'DELIVERY'} text2 ={'INFORMATION'}/>
-            </div>
-            <div className='flex gap-3'>
-              <input required onChange={onChangeHandler} name='firstName' value={formData.firstName} className='border border-gray-30 rounded py-1.5 px-3.5 w-full' type="text" placeholder='First name' />
-              <input required onChange={onChangeHandler} name='lastName' value={formData.lastName} className='border border-gray-30 rounded py-1.5 px-3.5 w-full' type="text" placeholder='Last name' />
-            </div>
-            <input required onChange={onChangeHandler} name='email' value={formData.email} className='border border-gray-30 rounded py-1.5 px-3.5 w-full' type="email" placeholder='Email Adress' />
-            <input required onChange={onChangeHandler} name='street' value={formData.street} className='border border-gray-30 rounded py-1.5 px-3.5 w-full' type="text" placeholder='Street' />
-            <div className='flex gap-3'>
-              <input required onChange={onChangeHandler} name='city' value={formData.city} className='border border-gray-30 rounded py-1.5 px-3.5 w-full' type="text" placeholder='City' />
-              <input required onChange={onChangeHandler} name='town' value={formData.town} className='border border-gray-30 rounded py-1.5 px-3.5 w-full' type="text" placeholder='Town' />
-            </div>
-            <div className='flex gap-3'>
-              <input required onChange={onChangeHandler} name='zipcode' value={formData.zipcode} className='border border-gray-30 rounded py-1.5 px-3.5 w-full' type="number" placeholder='Zipcode' />
-              <input required onChange={onChangeHandler} name='country' value={formData.country} className='border border-gray-30 rounded py-1.5 px-3.5 w-full' type="text" placeholder='Country' />
-            </div>
-            <input required onChange={onChangeHandler} name='phone' value={formData.phone} className='border border-gray-30 rounded py-1.5 px-3.5 w-full' type="text" placeholder='Phone' />
+    <form
+      onSubmit={onSubmitHandler}
+      className="flex flex-col lg:flex-row justify-between gap-8 pt-6 sm:pt-14 px-4 sm:px-8 lg:px-14 min-h-[80vh] border-t"
+    >
+      {/* ----------- Left Side: Delivery Information ---------- */}
+      <div className="flex flex-col gap-4 w-full lg:max-w-[480px]">
+        <div className="text-xl sm:text-2xl my-2 sm:my-3">
+          <Title text1={"DELIVERY"} text2={"INFORMATION"} />
         </div>
 
-        {/* ---------------------Right Side----------------- */}
-        <div className='mt-8'>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <input
+            required
+            onChange={onChangeHandler}
+            name="firstName"
+            value={formData.firstName}
+            className="border border-gray-300 rounded py-2 px-3.5 w-full text-base sm:text-sm"
+            type="text"
+            placeholder="First name"
+          />
+          <input
+            required
+            onChange={onChangeHandler}
+            name="lastName"
+            value={formData.lastName}
+            className="border border-gray-300 rounded py-2 px-3.5 w-full text-base sm:text-sm"
+            type="text"
+            placeholder="Last name"
+          />
+        </div>
 
-          <div className='mt-8 min-w-120 pr-50'>
-            <CartTotal/>
-          </div>
+        <input
+          required
+          onChange={onChangeHandler}
+          name="email"
+          value={formData.email}
+          className="border border-gray-300 rounded py-2 px-3.5 w-full text-base sm:text-sm"
+          type="email"
+          placeholder="Email Address"
+        />
+        <input
+          required
+          onChange={onChangeHandler}
+          name="street"
+          value={formData.street}
+          className="border border-gray-300 rounded py-2 px-3.5 w-full text-base sm:text-sm"
+          type="text"
+          placeholder="Street"
+        />
 
+        <div className="flex flex-col sm:flex-row gap-3">
+          <input
+            required
+            onChange={onChangeHandler}
+            name="city"
+            value={formData.city}
+            className="border border-gray-300 rounded py-2 px-3.5 w-full text-base sm:text-sm"
+            type="text"
+            placeholder="City"
+          />
+          <input
+            required
+            onChange={onChangeHandler}
+            name="town"
+            value={formData.town}
+            className="border border-gray-300 rounded py-2 px-3.5 w-full text-base sm:text-sm"
+            type="text"
+            placeholder="Town"
+          />
+        </div>
 
-          <div className='pt-9'>
-            <Title text1={'PAYMENT'} text2={'METHOD'}/>
-            {/* ------Payment method selection------------- */}
-            <div className='flex gap-3 flex-col lg:flex-row pt-2'>
-              <div onClick={()=>setMethod('paystack')} className='flex items-center gap-2 border py-0 px-2 cursor-pointer' >
-                <p className={`min-w-3 h-3 border rounded-full ${method === 'paystack' ? 'bg-green-400' : ''}`}></p>
-                <img className='paystack-logo' src={paystack_img} alt="" />
-              </div>
-              <div onClick={()=>setMethod('cod')} className='flex items-center gap-3 border py-0 px-2 cursor-pointer'>
-                <p className={`min-w-3 h-3 border rounded-full ${method === 'cod' ? 'bg-green-400' : ''}`}></p>
-                <p className='text-gray-500 text-sm font-medium mx-4'>CASH ON DELIVERY</p>
-              </div>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <input
+            required
+            onChange={onChangeHandler}
+            name="zipcode"
+            value={formData.zipcode}
+            className="border border-gray-300 rounded py-2 px-3.5 w-full text-base sm:text-sm"
+            type="number"
+            placeholder="Zipcode"
+          />
+          <input
+            required
+            onChange={onChangeHandler}
+            name="country"
+            value={formData.country}
+            className="border border-gray-300 rounded py-2 px-3.5 w-full text-base sm:text-sm"
+            type="text"
+            placeholder="Country"
+          />
+        </div>
+
+        <input
+          required
+          onChange={onChangeHandler}
+          name="phone"
+          value={formData.phone}
+          className="border border-gray-300 rounded py-2 px-3.5 w-full text-base sm:text-sm"
+          type="tel"
+          placeholder="Phone"
+        />
+      </div>
+
+      {/* --------------------- Right Side: Totals & Payment ----------------- */}
+      <div className="w-full lg:max-w-[480px] mt-4 lg:mt-8">
+        <div className="w-full">
+          <CartTotal />
+        </div>
+
+        <div className="pt-8">
+          <Title text1={"PAYMENT"} text2={"METHOD"} />
+
+          {/* ------ Payment method selection ------------- */}
+          <div className="flex gap-3 flex-col sm:flex-row pt-3">
+            <div
+              onClick={() => setMethod("paystack")}
+              className="flex items-center gap-3 border border-gray-300 rounded py-2.5 px-3.5 cursor-pointer flex-1"
+            >
+              <p
+                className={`min-w-3.5 h-3.5 border border-gray-400 rounded-full ${method === "paystack" ? "bg-green-500 border-green-500" : ""}`}
+              ></p>
+              <img
+                className="paystack-logo"
+                src={paystack_img}
+                alt="Paystack"
+              />
             </div>
 
-            <div className='w-full text-end mt-8 pr-44 pt-8'>
-              <button type='submit' className='bg-black  text-white px-16 py-3 text-sm'>Place Order</button>
+            {/* <div
+              onClick={() => setMethod("cod")}
+              className="flex items-center gap-3 border border-gray-300 rounded py-2.5 px-3.5 cursor-pointer flex-1"
+            >
+              <p
+                className={`min-w-3.5 h-3.5 border border-gray-400 rounded-full ${method === "cod" ? "bg-green-500 border-green-500" : ""}`}
+              ></p>
+              <p className="text-gray-600 text-sm font-medium whitespace-nowrap">
+                CASH ON DELIVERY
+              </p>
+            </div> */}
+          </div>
+
+          <div className='place-order-btn-wrapper'>
+            <div className="w-full text-end mt-8 pb-8">
+            <button
+              type="submit"
+              className="w-full sm:w-auto bg-black text-white px-16 py-3.5 text-sm font-medium rounded hover:bg-gray-800 transition-colors cursor-pointer"
+            >
+              PLACE ORDER
+            </button>
             </div>
           </div>
         </div>
+      </div>
     </form>
-  )
+  );
 }
 
 export default PlaceOrder

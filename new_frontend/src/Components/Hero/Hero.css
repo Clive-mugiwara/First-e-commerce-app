@@ -1,40 +1,51 @@
 .hero {
-    height: 100vh;
-    width: 100%;
-    background-image: url(../Assets/hero\ image.jpeg);
-    background-repeat: no-repeat;
+    min-height: 75vh;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.148), rgba(255, 255, 255, 0.142)), url("../Assets/hero image.jpeg");
     background-size: cover;
-    background-position: center center;
-    background-attachment: fixed;
-    /* margin-left: 10px;
-    margin-right: 10px; */
-    /* background: linear-gradient(180deg, #e0c6b8ce 0%, #823c16c4 60%); */
-    /* display: flex; */
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 80px;
+    box-sizing: border-box;
+    gap: 32px;
 }
 
 .hero-left {
-    /* flex: 1; */
+    flex: 1;
     display: flex;
     flex-direction: column;
-    /* justify-content: center; */
-    gap: 20px;
-    padding: 180px;
-    line-height: 1.1;
+    justify-content: center;
+    gap: 16px;
+    line-height: 1.15;
 }
 
 .hero-left h2 {
-    /* color: #090909; */
-    font-size: 70px;
-    font-weight: 400;
-    color: rgba(255, 248, 248, 0.615);
-
+    color: #090909;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin: 0;
 }
 
 .hero-left p {
     color: #171717;
-    font-size: 60px;
+    font-size: 68px;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.686);
+    margin: 0;
+}
+
+.hero-hand-icon {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.hero-hand-icon img {
+    width: 76px;
+    height: auto;
+    object-fit: contain;
 }
 
 .hero-right {
@@ -44,55 +55,52 @@
     justify-content: center;
 }
 
-/* .hero-right img {
-    height: 500px;
-    width: 500px;
-    align-items: center;
-    justify-content: center;
-    margin-left: -100px;
-    margin-top: -50px;
-} */
+.hero-right img {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    object-fit: contain;
+}
 
-
-@media(max-width:1280px) {
-    .hero-left {
-        padding-left: 100px;
+@media (max-width: 1024px) {
+    .hero {
+        min-height: 60vh;
+        padding: 40px 40px;
     }
 
     .hero-left h2 {
-        font-size: 22px;
+        font-size: 18px;
     }
 
     .hero-left p {
-        font-size: 60px;
+        font-size: 52px;
+    }
+
+    .hero-hand-icon img {
+        width: 60px;
     }
 
     .hero-right img {
-        width: 500px;
+        max-width: 380px;
     }
 }
 
-@media(max-width:1024px) {
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        min-height: 55vh;
+        padding: 48px 24px;
+        gap: 28px;
+    }
+
     .hero-left {
-        padding-left: 80px;
+        align-items: center;
     }
 
-    .hero-left h2 {
-        font-size: 20px;
-    }
-
-    .hero-left p {
-        font-size: 50px;
-    }
-
-    .hero-right img {
-        width: 400px;
-    }
-}
-
-@media(max-width:800px) {
-    .hero-left {
-        padding-left: 30px;
+    .hero-hand-icon {
+        justify-content: center;
     }
 
     .hero-left h2 {
@@ -100,30 +108,56 @@
     }
 
     .hero-left p {
-        font-size: 40px;
+        font-size: 44px;
     }
 
-    .hero-right img {
-        width: 380px;
-    }
-}
-
-@media(max-width:500px) {
-    .hero {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .hero-right img {
+    .hero-right:empty {
         display: none;
     }
 
+    .hero-right img {
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 48vh;
+        padding: 36px 16px;
+        gap: 20px;
+    }
+
+    .hero-left {
+        gap: 12px;
+    }
+
     .hero-left h2 {
-        font-size: 25px;
-        /* margin-top: 0px; */
+        font-size: 14px;
     }
 
     .hero-left p {
-        font-size: 50px;
+        font-size: 36px;
+    }
+
+    .hero-hand-icon {
+        gap: 10px;
+    }
+
+    .hero-hand-icon img {
+        width: 44px;
+    }
+
+    .hero-right img {
+        max-width: 260px;
+    }
+}
+
+@media (max-width: 360px) {
+    .hero-left h2 {
+        font-size: 13px;
+    }
+
+    .hero-left p {
+        font-size: 30px;
     }
 }

@@ -40,39 +40,59 @@ const Orders = () => {
     },[token])
 
   return (
-    <div className='border-t pt-16 pl-10 pr-20'>
-        <div className='text-2xl'>
-            <Title text1={'MY'} text2 = {'ORDERS'}/>
-        </div>
+    <div className="border-t pt-8 sm:pt-14 px-4 sm:px-8 lg:px-16 min-h-[70vh]">
+      <div className="text-xl sm:text-2xl mb-4 sm:mb-6">
+        <Title text1={"MY"} text2={"ORDERS"} />
+      </div>
 
-        <div>
-            {
-                orderData.map((item,index)=>(
-                    <div key={index} className='py-4 border-t border-b text-gray-700 flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
-                        <div className='flex items-start gap-6 text-sm'>
-                            <img className='w-16 sm:w-20' src={item.image} alt="" />
-                            <div>
-                                <p className='sm:text-base font-medium'>{item.name}</p>
-                                <div className='flex items-center gap-3 mt-1 text-base text-gray-700'>
-                                    <p>${item.new_price}</p>
-                                    <p>Quantity: {item.quantity}</p>
-                                </div>
-                                <p className='mt-1'>Date: <span className='text-gray-400'>{new Date(item.date).toDateString()}</span></p>
-                                <p className='mt-1'>Payment: <span className='text-gray-400'>{item.paymentMethod}</span></p>
-                            </div>
-                        </div>
-                        <div className='md:w-1/2 flex justify-between'>
-                            <div className='flex items-center gap-2'>
-                                <p className='min-w-2 h-2 rounded-full bg-green-500'></p>
-                                <p className='text-sm md:text-base'>{item.status}</p>
-                            </div>
-                        </div>
-                    </div>
-                ))
-            }
-        </div>
+      <div>
+        {orderData.map((item, index) => (
+          <div
+            key={index}
+            className="py-4 sm:py-5 border-t border-b text-gray-700 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+          >
+            {/* Left Side: Product Image & Order Details */}
+            <div className="flex items-start gap-4 sm:gap-6 text-xs sm:text-sm">
+              <img
+                className="w-16 h-20 sm:w-20 sm:h-24 object-cover rounded"
+                src={item.image}
+                alt={item.name}
+              />
+              <div className="flex-1">
+                <p className="text-sm sm:text-base font-semibold text-gray-900 leading-snug">
+                  {item.name}
+                </p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-sm sm:text-base text-gray-700">
+                  <p className="font-medium">${item.new_price}</p>
+                  <p>Quantity: {item.quantity}</p>
+                </div>
+                <p className="mt-1.5">
+                  Date:{" "}
+                  <span className="text-gray-400">
+                    {new Date(item.date).toDateString()}
+                  </span>
+                </p>
+                <p className="mt-1">
+                  Payment:{" "}
+                  <span className="text-gray-400">{item.paymentMethod}</span>
+                </p>
+              </div>
+            </div>
+
+            {/* Right Side: Order Status */}
+            <div className="md:w-1/3 flex items-center justify-between md:justify-end pl-20 md:pl-0">
+              <div className="flex items-center gap-2">
+                <p className="min-w-2.5 h-2.5 rounded-full bg-green-500"></p>
+                <p className="text-sm md:text-base font-medium">
+                  {item.status}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
-  )
+  );
 }
 
 export default Orders

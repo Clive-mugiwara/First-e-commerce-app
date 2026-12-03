@@ -1,112 +1,128 @@
+/* ================= BASE / DESKTOP STYLES ================= */
 .footer {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 40px;
-    margin-top: 50px;
+    gap: 36px;
+    padding: 40px 20px 24px;
+    background-color: #ffffff;
+    border-top: 1px solid #e5e5e5;
+    margin-top: 60px;
 }
 
 .footer-logo {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
+}
+
+.footer-logo img {
+    width: 60px;
+    height: auto;
+    object-fit: contain;
 }
 
 .footer-logo p {
     color: #383838;
-    font-size: 40px;
+    font-size: 36px;
     font-weight: 700;
+    margin: 0;
 }
 
 .footer-links {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     list-style: none;
-    gap: 50px;
+    gap: 40px;
     color: #252525;
-    font-size: 20px;
+    font-size: 18px;
+    margin: 0;
+    padding: 0;
 }
 
 .footer-links li {
     cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.footer-links li:hover {
+    color: #ff4141;
 }
 
 .footer-social-icon {
     display: flex;
-    gap: 25px;
+    align-items: center;
+    gap: 20px;
 }
 
 .footer-icons-container {
     padding: 10px;
-    padding-bottom: 6px;
-    background: #fbfbfb ;
+    background: #fbfbfb;
     border: 1px solid #ebebeb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.facebook {
+    transform: scale(1.6);
+}
+
+.footer-icons-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.footer-icons-container a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .footer-icons-container img {
-    height: 35px;
-    width: 40px;
-    border: none;
-    background: none;
-    
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
 }
 
 .footer-copyright {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    gap: 20px;
     width: 100%;
-    margin-bottom: 30px;
-    color: #161616;
-    font-size: 20px;
+    color: #1a1a1a;
+    font-size: 16px;
 }
 
 .footer-copyright hr {
     width: 80%;
+    max-width: 1100px;
     border: none;
     border-radius: 10px;
-    height: 3px;
+    height: 2px;
     background: #c7c7c7;
+    margin: 0;
 }
 
-
-/* ---------- 1280px and below ---------- */
-@media (max-width: 1280px) {
-    .footer {
-        gap: 30px;
-    }
-
-    .footer-logo img {
-        width: 80px;
-    }
-
-    .footer-logo p {
-        font-size: 36px;
-    }
-
-    .footer-links {
-        gap: 40px;
-        font-size: 18px;
-    }
-
-    .footer-icons-container {
-        padding: 8px;
-    }
-
-    .footer-copyright p {
-        font-size: 15px;
-    }
+.footer-copyright p {
+    margin: 0;
+    text-align: center;
 }
 
-/* ---------- 1024px and below ---------- */
+/* ================= TABLETS & SMALL LAPTOPS (<= 1024px) ================= */
 @media (max-width: 1024px) {
     .footer {
-        gap: 24px;
+        gap: 30px;
+        padding: 36px 20px 20px;
     }
 
     .footer-logo img {
-        width: 70px;
+        width: 50px;
     }
 
     .footer-logo p {
@@ -114,36 +130,26 @@
     }
 
     .footer-links {
-        gap: 28px;
+        gap: 30px;
         font-size: 16px;
-        padding: 0;
-    }
-
-    .footer-social-icon {
-        gap: 14px;
-    }
-
-    .footer-icons-container img {
-        width: 28px;
-    }
-
-    .footer-copyright {
-        width: 90%;
-    }
-
-    .footer-copyright p {
-        font-size: 14px;
     }
 }
 
-@media (max-width: 800px) {
+/* ================= MOBILE PHONES (<= 600px) ================= */
+/* Covers iPhone 12–16 (390px–430px) & Samsung Galaxy S-series (360px–412px) */
+@media (max-width: 600px) {
     .footer {
-        gap: 20px;
-        padding: 0 20px;
+        gap: 24px;
+        padding: 30px 16px 20px;
+        margin-top: 40px;
+    }
+
+    .footer-logo {
+        gap: 10px;
     }
 
     .footer-logo img {
-        width: 60px;
+        width: 40px;
     }
 
     .footer-logo p {
@@ -151,79 +157,47 @@
     }
 
     .footer-links {
-        flex-wrap: wrap;           /* links wrap onto a second line if needed */
-        justify-content: center;
-        gap: 16px 24px;            /* row gap, column gap */
+        gap: 18px 24px; /* Wraps cleanly into 2 rows if needed */
         font-size: 15px;
     }
 
     .footer-social-icon {
-        gap: 12px;
+        gap: 16px;
+    }
+
+    .footer-icons-container {
+        padding: 8px;
     }
 
     .footer-icons-container img {
-        width: 24px;
+        width: 22px;
+        height: 22px;
     }
 
     .footer-copyright {
-        width: 100%;
+        gap: 16px;
+        font-size: 13px;
     }
 
-    .footer-copyright p {
-        font-size: 13px;
+    .footer-copyright hr {
+        width: 90%;
     }
 }
 
 
-@media (max-width: 500px) {
-    .footer {
-        gap: 16px;
-        padding: 0 15px 15px;
-    }
-
-    .footer-logo {
-        flex-direction: column;    /* logo stacked above the text */
-        gap: 6px;
-    }
-
-    .footer-logo img {
-        width: 45px;
-    }
-
+@media (max-width: 360px) {
     .footer-logo p {
         font-size: 20px;
     }
 
     .footer-links {
-        flex-direction: column;    /* stack links vertically */
+        flex-direction: column;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
         font-size: 14px;
     }
 
-    .footer-social-icon {
-        gap: 10px;
-    }
-
-    .footer-icons-container {
-        padding: 6px;
-    }
-
-    .footer-icons-container img {
-        width: 20px;
-    }
-
-    .footer-copyright hr {
-        width: 100%;
-    }
-
-    .footer-copyright p {
-        font-size: 11px;
-        text-align: center;
+    .footer-copyright {
+        font-size: 12px;
     }
 }
-
-
-
-
-
